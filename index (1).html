@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Amigo Conexão – Natal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px 14px;background:linear-gradient(145deg,#f5eafa,#e8d7f0);font-family:Arial,sans-serif;color:#51365c;display:flex;align-items:center;justify-content:center}main{width:100%;max-width:430px;background:white;border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 12px 35px #51365c20}h1{color:#815397;margin:0 0 10px;font-size:28px}.sub{line-height:1.5;color:#705b78}input{width:100%;padding:15px;border:1px solid #cbb5d5;border-radius:12px;font-size:17px;margin:14px 0 10px}button{width:100%;padding:15px;border:0;border-radius:12px;background:#805096;color:white;font-weight:bold;font-size:16px;cursor:pointer}#resultado{display:none;margin-top:22px;padding:20px;background:#f7f0fa;border-radius:16px}#pessoa{font-size:25px;color:#71418a}#frase{font-size:18px;line-height:1.5}#numero{font-size:24px;color:#805096}.foot{font-size:13px;color:#8b7b91;margin-top:22px}
+</style></head><body><main><div style="font-size:34px">🎄💜</div><h1>Amigo Conexão</h1><p class="sub">Digite seu nome para descobrir sua conexão de Natal!</p><input id="nome" autocomplete="off" placeholder="Seu nome"><button onclick="revelar()">REVELAR MINHA CONEXÃO</button><div id="erro" role="alert" style="color:#a33;margin-top:12px"></div><section id="resultado" aria-live="polite"><p>✨ Sua conexão é:</p><h2 id="pessoa"></h2><p id="frase"></p><h2 id="numero"></h2><p>Feliz Natal! 🎅</p></section><p class="foot">Amigo Conexão • Natal em família</p></main>
+<script>
+const conexoes={
+"gabi":["Bia","Sou a metade da fofoca",1],
+"bia":["Gabi","Sou a fofoca pela metade",1],
+"gui":["Isabella","Sou o limite do seu cartão",2],
+"isabella":["Gui","Sou o cartão sem limite",2],
+"lidiane":["Matheus","Sou Wi-Fi senha senha",3],
+"matheus":["Lidiane","Sua senha do Wi-Fi",3],
+"luiz":["Vanessa","Sou bagaço da sua laranja",4],
+"vanessa":["Luiz","Sou a laranja sem bagaço",4],
+"anna":["Edla","Sou o chulé do seu pé",5],
+"edla":["Anna","Sou pé sem chulé",5],
+"lara/alice":["Gustavo","Sou a minhoca sem a terra e o Stitch sem a Angel",6],
+"gustavo":["Lara/Alice","Sou a terra com minhoca e a Angel do Stitch",6]
+};
+function norm(s){return s.trim().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function revelar(){const n=norm(document.getElementById("nome").value),r=conexoes[n];document.getElementById("erro").textContent="";document.getElementById("resultado").style.display="none";if(!r){document.getElementById("erro").textContent="Nome não encontrado. Confira e tente novamente.";return}document.getElementById("pessoa").textContent=r[0];document.getElementById("frase").textContent=r[1];document.getElementById("numero").textContent="Conexão nº "+r[2];document.getElementById("resultado").style.display="block"}
+document.getElementById("nome").addEventListener("keydown",e=>{if(e.key==="Enter")revelar()});
+</script></body></html>
